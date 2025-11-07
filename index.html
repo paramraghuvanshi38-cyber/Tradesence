@@ -436,42 +436,30 @@
             color: var(--danger);
         }
 
-        /* Trading Game Section */
-        .game-section {
-            padding: 80px 0;
-            background: rgba(18, 18, 30, 0.7);
-        }
-
-        .game-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .game-content h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        .game-content p {
-            margin-bottom: 30px;
-            color: #cccccc;
-        }
-
-        .game-box {
+        /* Trading Game Section - Integrated with Chart */
+        .game-panel {
             background: rgba(30, 30, 46, 0.8);
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
             border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .game-title {
+            font-size: 18px;
+            color: var(--primary);
         }
 
         .game-stats {
             display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
+            gap: 20px;
         }
 
         .stat {
@@ -479,13 +467,13 @@
         }
 
         .stat-value {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: bold;
             color: var(--primary);
         }
 
         .stat-label {
-            font-size: 14px;
+            font-size: 12px;
             color: #aaa;
         }
 
@@ -493,7 +481,7 @@
             display: flex;
             gap: 15px;
             justify-content: center;
-            margin: 25px 0;
+            margin: 15px 0;
         }
 
         .game-btn {
@@ -504,6 +492,7 @@
             border-radius: 8px;
             cursor: pointer;
             transition: all 0.3s ease;
+            flex: 1;
         }
 
         .buy-btn {
@@ -516,21 +505,38 @@
             color: white;
         }
 
-        .hold-btn {
-            background: var(--warning);
-            color: white;
-        }
-
         .game-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
         }
 
+        .bet-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .bet-controls label {
+            color: #ccc;
+        }
+
+        .bet-controls input {
+            background: rgba(20, 20, 35, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            padding: 8px;
+            color: white;
+            width: 80px;
+        }
+
         .game-result {
-            margin-top: 20px;
-            padding: 15px;
+            margin-top: 15px;
+            padding: 12px;
             border-radius: 8px;
             font-weight: 600;
+            text-align: center;
             display: none;
         }
 
@@ -544,6 +550,151 @@
             background: rgba(244, 67, 54, 0.2);
             color: var(--danger);
             border: 1px solid var(--danger);
+        }
+
+        /* Charts Section Styles */
+        .charts-section {
+            padding: 80px 0;
+            background: rgba(18, 18, 30, 0.7);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .chart-card {
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .chart-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(126, 87, 194, 0.3);
+        }
+
+        .chart-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .chart-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .chart-card:hover .chart-image img {
+            transform: scale(1.05);
+        }
+
+        .chart-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(10, 10, 20, 0.9));
+            padding: 30px 20px 20px;
+            color: white;
+        }
+
+        .chart-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .chart-overlay p {
+            font-size: 14px;
+            color: #cccccc;
+        }
+
+        .chart-content {
+            padding: 25px;
+        }
+
+        .chart-content h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .chart-content p {
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .pattern-examples {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .pattern-example h4 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .pattern-example ul {
+            list-style: none;
+        }
+
+        .pattern-example li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .pattern-example li i {
+            color: var(--secondary);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .charts-cta {
+            text-align: center;
+            background: rgba(30, 30, 46, 0.8);
+            border-radius: 12px;
+            padding: 40px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .charts-cta h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .charts-cta p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: #cccccc;
+            font-size: 18px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
         /* Why Choose TradeSense Section */
@@ -1095,15 +1246,15 @@
                 font-size: 36px;
             }
 
-            .game-container {
-                grid-template-columns: 1fr;
-            }
-
             .about-container {
                 grid-template-columns: 1fr;
             }
 
             .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .charts-grid {
                 grid-template-columns: 1fr;
             }
         }
@@ -1146,6 +1297,20 @@
             .video-container {
                 height: 250px;
             }
+            
+            .pattern-examples {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
         }
 
         /* Scroll animations */
@@ -1173,7 +1338,7 @@
                 <div class="nav-links">
                     <a href="#" class="active home-link"><i class="fas fa-home"></i> Home</a>
                     <a href="#" class="courses-link"><i class="fas fa-play-circle"></i> Courses</a>
-                    <a href="#"><i class="fas fa-chart-line"></i> Charts</a>
+                    <a href="#" class="charts-link"><i class="fas fa-chart-line"></i> Charts</a>
                     <a href="#"><i class="fas fa-book"></i> Glossary</a>
                     <a href="#"><i class="fas fa-question-circle"></i> Help</a>
                 </div>
@@ -1192,17 +1357,16 @@
             <p>TradeSense is the perfect platform for beginners and students to learn trading with step-by-step tutorials, interactive charts, and expert guidance.</p>
             <div class="hero-buttons">
                 <button class="btn btn-primary"><i class="fas fa-play"></i> Start Learning</button>
-                
             </div>
         </div>
     </section>
 
-    <!-- Enhanced Chart Section -->
+    <!-- Enhanced Chart Section with Integrated Trading Game -->
     <section class="chart-section">
         <div class="container">
-            <h2 class="section-title">Live Trading Chart</h2>
+            <h2 class="section-title">Live Trading Chart & Practice</h2>
             <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: #cccccc;">
-                Watch our animated candlestick chart that demonstrates real trading patterns and signals in action. Perfect for visual learners!
+                Watch our animated candlestick chart and practice your trading skills in a risk-free environment. Perfect for visual learners!
             </p>
             
             <div class="chart-container">
@@ -1295,40 +1459,27 @@
                         <div class="signal-value" id="stopLoss">$41,200</div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trading Game Section -->
-    <section class="game-section">
-        <div class="container">
-            <h2 class="section-title">Trading Practice Game</h2>
-            <div class="game-container">
-                <div class="game-content">
-                    <h2>Test Your Trading Skills</h2>
-                    <p>Practice making trading decisions in a risk-free environment. This simple game will help you understand market movements and improve your decision-making skills.</p>
-                    <p>Make a prediction about whether the price will go UP or DOWN in the next period. You start with $10,000 virtual money.</p>
-                </div>
-                <div class="game-box">
-                    <div class="game-stats">
-                        <div class="stat">
-                            <div class="stat-value" id="balance">$10,000</div>
-                            <div class="stat-label">Balance</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="score">0</div>
-                            <div class="stat-label">Correct Predictions</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value" id="streak">0</div>
-                            <div class="stat-label">Win Streak</div>
+                
+                <!-- Trading Game Panel -->
+                <div class="game-panel">
+                    <div class="game-header">
+                        <div class="game-title">Trading Practice Game</div>
+                        <div class="game-stats">
+                            <div class="stat">
+                                <div class="stat-value" id="balance">$10,000</div>
+                                <div class="stat-label">Balance</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="score">0</div>
+                                <div class="stat-label">Correct</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="streak">0</div>
+                                <div class="stat-label">Win Streak</div>
+                            </div>
                         </div>
                     </div>
-
-                    <div class="current-price">
-                        <h3>Current Price: <span id="currentPrice">$42,350</span></h3>
-                    </div>
-
+                    
                     <div class="game-controls">
                         <button class="game-btn buy-btn" id="buyBtn">
                             <i class="fas fa-arrow-up"></i> PRICE UP
@@ -1337,17 +1488,171 @@
                             <i class="fas fa-arrow-down"></i> PRICE DOWN
                         </button>
                     </div>
-
-                    <div class="bet-amount">
+                    
+                    <div class="bet-controls">
                         <label for="betAmount">Bet Amount: $</label>
                         <input type="number" id="betAmount" value="100" min="10" max="1000">
                     </div>
-
+                    
                     <div class="game-result" id="gameResult"></div>
-
+                    
                     <button class="btn btn-primary" id="nextRoundBtn" style="width: 100%; margin-top: 15px;">
                         Next Round <i class="fas fa-arrow-right"></i>
                     </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="charts-section">
+        <div class="container">
+            <h2 class="section-title">Trading Charts & Patterns</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: #cccccc; font-size: 18px;">
+                Master the art of technical analysis with our comprehensive chart library. Learn to identify key patterns 
+                and understand what they mean for market direction.
+            </p>
+            
+            <div class="charts-grid">
+                <!-- Candlestick Patterns -->
+                <div class="chart-card fade-in">
+                    <div class="chart-image">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Candlestick Patterns">
+                        <div class="chart-overlay">
+                            <h3>Candlestick Patterns</h3>
+                            <p>Learn to read market sentiment through candlestick formations</p>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <h3>Candlestick Patterns</h3>
+                        <p>Candlestick charts display the high, low, open, and closing prices of a security for a specific period. They originated from Japanese rice merchants and traders to track market prices and daily momentum.</p>
+                        <div class="pattern-examples">
+                            <div class="pattern-example">
+                                <h4>Bullish Patterns</h4>
+                                <ul>
+                                    <li><i class="fas fa-arrow-up"></i> Hammer</li>
+                                    <li><i class="fas fa-arrow-up"></i> Bullish Engulfing</li>
+                                    <li><i class="fas fa-arrow-up"></i> Morning Star</li>
+                                </ul>
+                            </div>
+                            <div class="pattern-example">
+                                <h4>Bearish Patterns</h4>
+                                <ul>
+                                    <li><i class="fas fa-arrow-down"></i> Shooting Star</li>
+                                    <li><i class="fas fa-arrow-down"></i> Bearish Engulfing</li>
+                                    <li><i class="fas fa-arrow-down"></i> Evening Star</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Support & Resistance -->
+                <div class="chart-card fade-in">
+                    <div class="chart-image">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Support and Resistance">
+                        <div class="chart-overlay">
+                            <h3>Support & Resistance</h3>
+                            <p>Identify key price levels where markets tend to reverse</p>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <h3>Support & Resistance Levels</h3>
+                        <p>Support and resistance are key concepts in technical analysis that represent key price levels where the forces of supply and demand meet. Support is a price level where a downtrend can be expected to pause due to a concentration of demand.</p>
+                        <div class="pattern-examples">
+                            <div class="pattern-example">
+                                <h4>Support</h4>
+                                <ul>
+                                    <li><i class="fas fa-shield-alt"></i> Price floor where buying interest emerges</li>
+                                    <li><i class="fas fa-shield-alt"></i> Often previous lows or consolidation areas</li>
+                                    <li><i class="fas fa-shield-alt"></i> Breach indicates potential further decline</li>
+                                </ul>
+                            </div>
+                            <div class="pattern-example">
+                                <h4>Resistance</h4>
+                                <ul>
+                                    <li><i class="fas fa-ban"></i> Price ceiling where selling pressure increases</li>
+                                    <li><i class="fas fa-ban"></i> Often previous highs or consolidation areas</li>
+                                    <li><i class="fas fa-ban"></i> Breakthrough indicates potential further gains</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Trend Analysis -->
+                <div class="chart-card fade-in">
+                    <div class="chart-image">
+                        <img src="https://images.unsplash.com/photo-1613243555978-636c48dc653c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Trend Analysis">
+                        <div class="chart-overlay">
+                            <h3>Trend Analysis</h3>
+                            <p>Understand market direction and momentum</p>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <h3>Market Trends & Direction</h3>
+                        <p>A trend is the general direction of a market or asset's price. In technical analysis, trends are identified by trendlines or price action that highlight when the price is making higher swing highs and higher swing lows for an uptrend, or lower swing lows and lower swing highs for a downtrend.</p>
+                        <div class="pattern-examples">
+                            <div class="pattern-example">
+                                <h4>Trend Types</h4>
+                                <ul>
+                                    <li><i class="fas fa-arrow-trend-up"></i> <strong>Uptrend</strong>: Higher highs & higher lows</li>
+                                    <li><i class="fas fa-arrow-trend-down"></i> <strong>Downtrend</strong>: Lower highs & lower lows</li>
+                                    <li><i class="fas fa-arrows-left-right"></i> <strong>Sideways/Range</strong>: Contained between support/resistance</li>
+                                </ul>
+                            </div>
+                            <div class="pattern-example">
+                                <h4>Trend Duration</h4>
+                                <ul>
+                                    <li><i class="fas fa-clock"></i> <strong>Short-term</strong>: Days to weeks</li>
+                                    <li><i class="fas fa-calendar-week"></i> <strong>Intermediate</strong>: Weeks to months</li>
+                                    <li><i class="fas fa-calendar-alt"></i> <strong>Long-term</strong>: Months to years</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Technical Indicators -->
+                <div class="chart-card fade-in">
+                    <div class="chart-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Technical Indicators">
+                        <div class="chart-overlay">
+                            <h3>Technical Indicators</h3>
+                            <p>Use mathematical calculations to predict price movements</p>
+                        </div>
+                    </div>
+                    <div class="chart-content">
+                        <h3>Technical Indicators & Oscillators</h3>
+                        <p>Technical indicators are mathematical calculations based on historical price, volume, or open interest information that aim to forecast financial market directions. They are used by traders to analyze past patterns to predict future price movements.</p>
+                        <div class="pattern-examples">
+                            <div class="pattern-example">
+                                <h4>Momentum Indicators</h4>
+                                <ul>
+                                    <li><i class="fas fa-wave-square"></i> <strong>RSI</strong>: Measures speed and change of price movements</li>
+                                    <li><i class="fas fa-wave-square"></i> <strong>Stochastic Oscillator</strong>: Compares closing price to price range</li>
+                                    <li><i class="fas fa-wave-square"></i> <strong>MACD</strong>: Shows relationship between two moving averages</li>
+                                </ul>
+                            </div>
+                            <div class="pattern-example">
+                                <h4>Trend Indicators</h4>
+                                <ul>
+                                    <li><i class="fas fa-chart-line"></i> <strong>Moving Averages</strong>: Smooth out price data</li>
+                                    <li><i class="fas fa-chart-line"></i> <strong>ADX</strong>: Measures trend strength</li>
+                                    <li><i class="fas fa-chart-line"></i> <strong>Ichimoku Cloud</strong>: Comprehensive support/resistance</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="charts-cta">
+                <h3>Ready to Master Chart Analysis?</h3>
+                <p>Join thousands of traders who have improved their skills with our interactive charting tools and educational resources.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary"><i class="fas fa-chart-line"></i> Practice with Charts</button>
+                    <button class="btn btn-outline"><i class="fas fa-book"></i> Learn More</button>
                 </div>
             </div>
         </div>
@@ -1784,7 +2089,6 @@
             document.getElementById('balance').textContent = '$' + balance.toLocaleString();
             document.getElementById('score').textContent = score;
             document.getElementById('streak').textContent = streak;
-            document.getElementById('currentPrice').textContent = '$' + Math.round(currentPrice).toLocaleString();
         }
 
         // Initialize Custom Chart
@@ -1867,7 +2171,9 @@
         // Courses Section Toggle
         const coursesLink = document.querySelector('.courses-link');
         const homeLink = document.querySelector('.home-link');
+        const chartsLink = document.querySelector('.charts-link');
         const coursesSection = document.getElementById('courses');
+        const chartsSection = document.querySelector('.charts-section');
         const closeCoursesBtn = document.getElementById('closeCoursesBtn');
         const allSections = document.querySelectorAll('section');
         
@@ -1895,6 +2201,30 @@
             window.scrollTo(0, 0);
         });
         
+        // Charts Section Toggle
+        chartsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Hide all other sections
+            allSections.forEach(section => {
+                if (section !== chartsSection) {
+                    section.style.display = 'none';
+                }
+            });
+            
+            // Show charts section
+            chartsSection.style.display = 'block';
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            chartsLink.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
         homeLink.addEventListener('click', function(e) {
             e.preventDefault();
             showHomePage();
@@ -1905,13 +2235,14 @@
         });
         
         function showHomePage() {
-            // Hide courses section
+            // Hide courses and charts sections
             coursesSection.classList.remove('active');
             coursesSection.style.display = 'none';
+            chartsSection.style.display = 'none';
             
             // Show all other sections
             allSections.forEach(section => {
-                if (section.id !== 'courses') {
+                if (section.id !== 'courses' && section !== chartsSection) {
                     section.style.display = 'block';
                 }
             });
